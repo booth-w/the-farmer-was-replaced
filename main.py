@@ -32,66 +32,12 @@ def goto(targetX, targetY):
 
 		currentX, currentY = get_pos_x(), get_pos_y()
 
-def plantGrass():
-	return plant(Entities.Grass)
-
-def plantBush():
-	return plant(Entities.Bush)
-
-def plantTree():
-	if (get_pos_x() + get_pos_y()) % 2 == 0:
-		plant(Entities.Tree)
-		return True
-	return False
-
-def plantCarrot():
-	if get_ground_type() != Grounds.Soil:
-		till()
-
-	if num_items(Items.Carrot_seed) == 0:
-		trade(Items.Carrot_seed)
-	return plant(Entities.Carrots)
-
-def plantPumpkin():
-	if get_entity_type() != Entities.Pumpkin:
-		harvest()
-
-	if get_ground_type() != Grounds.Soil:
-		till()
-
-	if num_items(Items.Pumpkin_seed) == 0:
-		trade(Items.Pumpkin_seed)
-	return plant(Entities.Pumpkin)
-
-def pumpkin(x, y, size):
-	# grown = [[False] * size] * size
-	grown = []
-	for a in range(size):
-		grown.append([])
-		for b in range(size):
-			grown[a].append(False)
-
-	while True:
-		for xx in range(size):
-			for yy in range(size):
-				if grown[xx][yy]:
-					continue
-				goto(x + xx, y + yy)
-				plantPumpkin()
-				if can_harvest():
-					grown[xx][yy] = True
-
-		grownFully = True
-		for a in range(size):
-			for b in range(size):
-				if not grown[a][b]:
-					grownFully = False
-					break
-
-		if grownFully:
-			goto(x, y)
-			harvest()
-			return
+fullFields = [
+	fullGrass,
+	fullWood,
+	fullCarrot,
+	fullPumpkin
+]
 
 def runNextFarm():
 	counts = [
@@ -108,64 +54,5 @@ def runNextFarm():
 
 	fullFields[minIndex]()
 
-def fullGrass():
-	for x in range(get_world_size()):
-		for y in range(get_world_size()):
-			if can_harvest():
-				harvest()
-			plantGrass()
-			move(North)
-		move(East)
-
-def fullWood():
-	for x in range(get_world_size()):
-		for y in range(get_world_size()):
-			if can_harvest():
-				harvest()
-			if not plantTree():
-				plantBush()
-			move(North)
-		move(East)
-
-def fullCarrot():
-	for x in range(get_world_size()):
-		for y in range(get_world_size()):
-			if can_harvest():
-				harvest()
-			plantCarrot()
-			move(North)
-		move(East)
-
-def fullPumpkin():
-	pumpkin(0, 0, get_world_size())
-
-fullFields = [
-	fullGrass,
-	fullWood,
-	fullCarrot,
-	fullPumpkin
-]
-
-field = [
-	plantGrass,
-	plantGrass,
-	plantGrass,
-	plantGrass,
-	plantGrass,
-	plantCarrot,
-	plantCarrot,
-	plantCarrot,
-	plantCarrot
-]
-
 while True:
 	runNextFarm()
-	continue
-	for x in range(get_world_size()):
-		for y in range(get_world_size()):
-			if can_harvest():
-				harvest()
-				if not plantTree():
-					field[y % len(field)]()
-			move(North)
-		move(East)
