@@ -53,6 +53,9 @@ def plantCarrot():
 	return plant(Entities.Carrots)
 
 def plantPumpkin():
+	if get_entity_type() != Entities.Pumpkin:
+		harvest()
+
 	if get_ground_type() != Grounds.Soil:
 		till()
 
@@ -61,17 +64,32 @@ def plantPumpkin():
 	return plant(Entities.Pumpkin)
 
 def pumpkin(x, y, size):
+	# grown = [[False] * size] * size
+	grown = []
+	for a in range(size):
+		grown.append([])
+		for b in range(size):
+			grown[a].append(False)
+
 	while True:
-		grown = True
 		for xx in range(size):
 			for yy in range(size):
+				if grown[xx][yy]:
+					continue
 				goto(x + xx, y + yy)
 				plantPumpkin()
-				if not can_harvest():
-					grown = False
+				if can_harvest():
+					grown[xx][yy] = True
 
-		goto(x, y)
-		if grown:
+		grownFully = True
+		for a in range(size):
+			for b in range(size):
+				if not grown[a][b]:
+					grownFully = False
+					break
+
+		if grownFully:
+			goto(x, y)
 			harvest()
 			return
 
