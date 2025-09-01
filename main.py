@@ -33,10 +33,11 @@ def goto(targetX, targetY):
 		currentX, currentY = get_pos_x(), get_pos_y()
 
 fullFields = [
-	fullGrass,
-	fullWood,
-	fullCarrot,
-	fullPumpkin
+	grass,
+	wood,
+	carrot,
+	pumpkin,
+	sunflower
 ]
 
 def runNextFarm():

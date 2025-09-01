@@ -9,34 +9,31 @@ def plantPumpkin():
 		trade(Items.Pumpkin_seed)
 	return plant(Entities.Pumpkin)
 
-def pumpkin(x, y, size):
+def pumpkin():
 	grown = []
-	for a in range(size):
+	for a in range(get_world_size()):
 		grown.append([])
-		for b in range(size):
+		for b in range(get_world_size()):
 			grown[a].append(False)
 
 	while True:
-		for xx in range(size):
-			for yy in range(size):
-				if grown[xx][yy]:
+		for x in range(get_world_size()):
+			for y in range(get_world_size()):
+				if grown[x][y]:
 					continue
-				goto(x + xx, y + yy)
+				goto(x, y)
 				plantPumpkin()
 				if can_harvest():
-					grown[xx][yy] = True
+					grown[x][y] = True
 
 		grownFully = True
-		for a in range(size):
-			for b in range(size):
+		for a in range(get_world_size()):
+			for b in range(get_world_size()):
 				if not grown[a][b]:
 					grownFully = False
 					break
 
 		if grownFully:
-			goto(x, y)
+			goto(0, 0)
 			harvest()
 			return
-
-def fullPumpkin():
-	pumpkin(0, 0, get_world_size())
