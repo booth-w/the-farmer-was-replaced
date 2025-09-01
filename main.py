@@ -75,25 +75,79 @@ def pumpkin(x, y, size):
 			harvest()
 			return
 
+def runNextFarm():
+	counts = [
+		num_items(Items.Hay),
+		num_items(Items.Wood),
+		num_items(Items.Carrot),
+		num_items(Items.Pumpkin)
+	]
+
+	minIndex = 0
+	for item in range(1, len(counts)):
+		if counts[item] < counts[minIndex]:
+			minIndex = item
+
+	fullFields[minIndex]()
+
+def fullGrass():
+	for x in range(get_world_size()):
+		for y in range(get_world_size()):
+			if can_harvest():
+				harvest()
+			plantGrass()
+			move(North)
+		move(East)
+
+def fullWood():
+	for x in range(get_world_size()):
+		for y in range(get_world_size()):
+			if can_harvest():
+				harvest()
+			if not plantTree():
+				plantBush()
+			move(North)
+		move(East)
+
+def fullCarrot():
+	for x in range(get_world_size()):
+		for y in range(get_world_size()):
+			if can_harvest():
+				harvest()
+			plantCarrot()
+			move(North)
+		move(East)
+
+def fullPumpkin():
+	pumpkin(0, 0, get_world_size())
+
+fullFields = [
+	fullGrass,
+	fullWood,
+	fullCarrot,
+	fullPumpkin
+]
+
 field = [
 	plantGrass,
 	plantGrass,
 	plantGrass,
 	plantGrass,
+	plantGrass,
+	plantCarrot,
 	plantCarrot,
 	plantCarrot,
 	plantCarrot
 ]
 
 while True:
-	pumpkin(2, 1, 2)
+	runNextFarm()
 	continue
-	for a in range(get_world_size()):
-		if can_harvest():
-			harvest()
-			if plantTree():
-				move(North)
-				continue
-			field[a % len(field)]()
-		move(North)
-	move(East)
+	for x in range(get_world_size()):
+		for y in range(get_world_size()):
+			if can_harvest():
+				harvest()
+				if not plantTree():
+					field[y % len(field)]()
+			move(North)
+		move(East)
