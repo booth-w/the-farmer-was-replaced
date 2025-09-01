@@ -39,7 +39,7 @@ def plantBush():
 	return plant(Entities.Bush)
 
 def plantTree():
-	if get_pos_x() % 2 == 0 and get_pos_y() % 2 == 0:
+	if (get_pos_x() + get_pos_y()) % 2 == 0:
 		plant(Entities.Tree)
 		return True
 	return False
