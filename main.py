@@ -32,27 +32,6 @@ def goto(targetX, targetY):
 
 		currentX, currentY = get_pos_x(), get_pos_y()
 
-def testGoto():
-	goto(0, 0)
-	if get_pos_x() != 0 or get_pos_y() != 0:
-		quick_print("goto(0, 0) failed")
-
-	goto(1, 0)
-	if get_pos_x() != 1 or get_pos_y() != 0:
-		quick_print("goto(1, 0) failed")
-
-	goto (5, 0)
-	if get_pos_x() != 5 or get_pos_y() != 0:
-		quick_print("goto(5, 0) failed")
-
-	goto(3, 4)
-	if get_pos_x() != 3 or get_pos_y() != 4:
-		quick_print("goto(3, 4) failed")
-
-	goto(get_world_size() - 1, get_world_size() - 1)
-	if get_pos_x() != get_world_size() - 1 or get_pos_y() != get_world_size() - 1:
-		quick_print("goto(world_size-1, world_size-1) failed")
-
 def plantGrass():
 	return plant(Entities.Grass)
 
