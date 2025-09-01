@@ -82,17 +82,19 @@ def plantPumpkin():
 	return plant(Entities.Pumpkin)
 
 def pumpkin(x, y, size):
-	grown = True
-	for xx in range(size):
-		for yy in range(size):
-			goto(x + xx, y + yy)
-			plantPumpkin()
-			if not can_harvest():
-				grown = False
+	while True:
+		grown = True
+		for xx in range(size):
+			for yy in range(size):
+				goto(x + xx, y + yy)
+				plantPumpkin()
+				if not can_harvest():
+					grown = False
 
-	goto(x, y)
-	if grown:
-		harvest()
+		goto(x, y)
+		if grown:
+			harvest()
+			return
 
 field = [
 	plantGrass,
