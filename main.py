@@ -82,15 +82,16 @@ def plantPumpkin():
 	return plant(Entities.Pumpkin)
 
 def pumpkin(x, y, size):
-	planted = False
+	grown = True
 	for xx in range(size):
 		for yy in range(size):
 			goto(x + xx, y + yy)
-			if plantPumpkin():
-				planted = True
+			plantPumpkin()
+			if not can_harvest():
+				grown = False
 
 	goto(x, y)
-	if not planted:
+	if grown:
 		harvest()
 
 field = [
@@ -104,8 +105,8 @@ field = [
 ]
 
 while True:
-	# pumpkin(0, 0, get_world_size())
-	# continue
+	pumpkin(2, 1, 2)
+	continue
 	for a in range(get_world_size()):
 		if can_harvest():
 			harvest()
