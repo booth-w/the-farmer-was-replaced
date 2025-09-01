@@ -1,14 +1,57 @@
 clear()
 
 def goto(targetX, targetY):
-	while get_pos_x() < x:
-		move(East)
-	while get_pos_x() > x:
-		move(West)
-	while get_pos_y() < y:
-		move(North)
-	while get_pos_y() > y:
-		move(South)
+	currentX, currentY = get_pos_x(), get_pos_y()
+	halfSize = get_world_size() // 2
+
+	while currentX != targetX or currentY != targetY:
+		xDiff = targetX - currentX
+		yDiff = targetY - currentY
+
+		if xDiff > halfSize:
+			xDiff -= get_world_size()
+		elif xDiff < -halfSize:
+			xDiff += get_world_size()
+		if yDiff > halfSize:
+			yDiff -= get_world_size()
+		elif yDiff < -halfSize:
+			yDiff += get_world_size()
+
+		if xDiff > 0:
+			for a in range(xDiff):
+				move(East)
+		elif xDiff < 0:
+			for a in range(-xDiff):
+				move(West)
+		if yDiff > 0:
+			for a in range(yDiff):
+				move(North)
+		elif yDiff < 0:
+			for a in range(-yDiff):
+				move(South)
+
+		currentX, currentY = get_pos_x(), get_pos_y()
+
+def testGoto():
+	goto(0, 0)
+	if get_pos_x() != 0 or get_pos_y() != 0:
+		quick_print("goto(0, 0) failed")
+
+	goto(1, 0)
+	if get_pos_x() != 1 or get_pos_y() != 0:
+		quick_print("goto(1, 0) failed")
+
+	goto (5, 0)
+	if get_pos_x() != 5 or get_pos_y() != 0:
+		quick_print("goto(5, 0) failed")
+
+	goto(3, 4)
+	if get_pos_x() != 3 or get_pos_y() != 4:
+		quick_print("goto(3, 4) failed")
+
+	goto(get_world_size() - 1, get_world_size() - 1)
+	if get_pos_x() != get_world_size() - 1 or get_pos_y() != get_world_size() - 1:
+		quick_print("goto(world_size-1, world_size-1) failed")
 
 def plantGrass():
 	return plant(Entities.Grass)
