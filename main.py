@@ -32,6 +32,10 @@ def goto(targetX, targetY):
 
 		currentX, currentY = get_pos_x(), get_pos_y()
 
+def flip(count):
+	for a in range(count):
+		do_a_flip()
+
 fullFields = [
 	grass,
 	wood,
